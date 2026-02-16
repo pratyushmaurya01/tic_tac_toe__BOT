@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+
+    </style>
+</head>
+
+<body class="game-body">
+
+<div class="game-wrapper">
+    <h1 class="neon-title">TIC TAC TOE</h1>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="/normal/human/" class="mode-btn ">YOU First</a>
+        <a href="/" class="mode-btn ">Home</a>
+        <a href="/normal/bot/" class="mode-btn active">Bot First</a>
+    </div>
+
+
+    <!-- BOARD -->
+    <div class="board">
+        {% for cell in board %}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="move" value="{{ forloop.counter0 }}">
+                <button type="submit"
+                    class="cell
+                    {% if cell == 'X' %}cell-x
+                    {% elif cell == 'O' %}cell-o
+                    {% endif %}"
+                    {% if winner or draw %}disabled{% endif %}>
+                    {{ cell }}
+                </button>
+            </form>
+        {% endfor %}
+    </div>
+
+    <!-- RESULT AREA (fixed height so no jump) -->
+    
+
+    <!-- BOTTOM BAR -->
+    <div class="bottom-bar">
+        <div class="result-area">
+        {% if winner == "X" %}
+            <span class="result-text win">You Win!</span>
+        {%  elif winner == "O" %}
+            <span class="result-text lose">BOT Wins!</span>
+        {% elif draw %}
+            <span class="result-text draw">Draw!</span>
+        {% else %}
+            <span class="result-placeholder">.</span>
+        {% endif %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="reset" class="reset-btn">
+                Reset
+            </button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

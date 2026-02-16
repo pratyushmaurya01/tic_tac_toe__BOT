@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+</head>
+<body class="game-body">
+
+<div class="game-wrapper">
+    <h1 class="neon-title">TIC TAC TOE</h1>
+
+    <div class="board">
+        {% for cell in board %}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="move" value="{{ forloop.counter0 }}">
+                <button type="submit"
+                        class="cell"
+                        {% if winner or draw %}disabled{% endif %}>
+                    {{ cell }}
+                </button>
+            </form>
+        {% endfor %}
+    </div>
+
+    {% if winner %}
+        <h2 class="result-text">{{ winner }} Wins!</h2>
+    {% elif draw %}
+        <h2 class="result-text">Draw!</h2>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" name="reset" class="reset-btn">
+            Reset
+        </button>
+    </form>
+
+</div>
+
+</body>
+
+</html>
